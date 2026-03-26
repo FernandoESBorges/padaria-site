@@ -1,0 +1,255 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f0f0f;
+    color: #f5f5f5;
+}
+
+/* HERO */
+.hero {
+    height: 250px;
+    background: linear-gradient(135deg, #000000, #1a1a1a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.overlay {
+    background: rgba(0, 0, 0, 0.6);
+    color: #f5f5f5;
+    padding: 20px 30px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid #d4af37;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* GRID */
+.produtos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* CARD PRODUTO */
+.produto-item {
+    background: #1a1a1a;
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: 0.4s;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+/* BORDA BRILHO */
+.produto-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 15px;
+    padding: 1px;
+    background: linear-gradient(120deg, transparent, #d4af37, transparent);
+    opacity: 0;
+    transition: 0.4s;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+/* ANIMAÇÃO AO PASSAR O MOUSE */
+.produto-item:hover {
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.9);
+}
+
+.produto-item:hover::before {
+    opacity: 1;
+}
+
+/* IMAGEM PADRÃO */
+.produto-item img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: 0.4s;
+}
+
+/* ZOOM NA IMAGEM */
+.produto-item:hover img {
+    transform: scale(1.08);
+}
+
+/* TÍTULO */
+.produto-item h3 {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0 5px;
+    color: #d4af37;
+}
+
+/* DESCRIÇÃO */
+.produto-item p {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #cccccc;
+}
+
+/* STATUS */
+.status {
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.disponivel {
+    color: #4CAF50;
+}
+
+.encomenda {
+    color: #ff9800;
+}
+
+/* BOTÃO */
+.btn {
+    margin-top: auto;
+    padding: 12px;
+    background: linear-gradient(135deg, #d4af37, #b8962e);
+    color: black;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.6);
+}
+
+/* RESPONSIVO */
+@media (max-width: 600px) {
+    .container {
+        padding: 10px;
+    }
+}
+
+.card-box::before {
+    pointer-events: none;
+}
+
+.btn {
+    position: relative;
+    z-index: 10;
+}
+
+.btn-voltar {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 10px 15px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #d4af37;
+    text-decoration: none;
+    border-radius: 8px;
+    border: 1px solid #d4af37;
+    font-weight: bold;
+    transition: 0.3s;
+    z-index: 100;
+}
+
+.btn-voltar:hover {
+    background: #d4af37;
+    color: black;
+}
+
+/* ========================= */
+/* PADRÃO PARA OUTRAS PÁGINAS */
+/* ========================= */
+
+/* CAIXAS PADRÃO (usado em pontos, páginas simples, etc) */
+.card-box {
+    background: #1a1a1a;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+    transition: 0.3s;
+    position: relative;
+}
+
+/* EFEITO HOVER IGUAL PRODUTOS */
+.card-box:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
+}
+
+/* BORDA BRILHO IGUAL */
+.card-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 15px;
+    padding: 1px;
+    background: linear-gradient(120deg, transparent, #d4af37, transparent);
+    opacity: 0;
+    transition: 0.4s;
+    pointer-events: none;
+
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+.card-box:hover::before {
+    opacity: 1;
+}
+
+/* TÍTULOS PADRÃO */
+h1, h2, h3 {
+    color: #d4af37;
+    text-align: center;
+}
+
+/* TEXTOS PADRÃO */
+p {
+    color: #cccccc;
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* MAPA MAIS BONITO */
+.mapa {
+    margin-top: 15px;
+    
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+}
+
+/* BOTÃO PADRÃO (caso use em outras páginas) */
+.btn {
+    display: inline-block;
+    text-align: center;
+}
